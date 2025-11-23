@@ -1,0 +1,366 @@
+{
+  "charts": [
+    {
+      "chart_type": "lineY",
+      "chart_name": "Time Series Line Chart",
+      "description": "Displays trends over time with continuous lines connecting data points",
+      "use_cases": [
+        "Sales trends over months/years",
+        "Stock prices over time",
+        "Website traffic over days",
+        "Temperature changes over time",
+        "Any metric tracked over time"
+      ],
+      "keywords": ["trend", "time", "temporal", "over time", "timeline", "series", "progression", "history"],
+      "data_contract": {
+        "required_columns": {
+          "x": "temporal",
+          "y": "quantitative"
+        },
+        "optional_columns": {
+          "stroke": "categorical",
+          "strokeWidth": "quantitative",
+          "strokeDasharray": "categorical"
+        },
+        "column_descriptions": {
+          "x": "Date or time values in ISO format (YYYY-MM-DD or YYYY-MM-DD HH:MM:SS)",
+          "y": "Numeric values to plot on y-axis",
+          "stroke": "Category for line color grouping (e.g., region, product, department)",
+          "strokeWidth": "Numeric value for variable line thickness",
+          "strokeDasharray": "Category for line style variations"
+        }
+      },
+      "example_data": [
+        {"x": "2024-01-01", "y": 1000, "stroke": "West"},
+        {"x": "2024-02-01", "y": 1200, "stroke": "West"},
+        {"x": "2024-03-01", "y": 1150, "stroke": "West"},
+        {"x": "2024-01-01", "y": 800, "stroke": "East"},
+        {"x": "2024-02-01", "y": 900, "stroke": "East"},
+        {"x": "2024-03-01", "y": 950, "stroke": "East"}
+      ],
+      "demo_code": "Plot.lineY(data, {x: 'x', y: 'y', stroke: 'stroke', curve: 'catmull-rom', strokeWidth: 2, tip: true})"
+    },
+    {
+      "chart_type": "barY",
+      "chart_name": "Vertical Bar Chart",
+      "description": "Compares values across categories using vertical bars",
+      "use_cases": [
+        "Sales by product category",
+        "Revenue by region",
+        "Count by status",
+        "Scores by team",
+        "Any categorical comparison"
+      ],
+      "keywords": ["compare", "category", "categorical", "bar", "column", "vertical", "comparison"],
+      "data_contract": {
+        "required_columns": {
+          "x": "categorical",
+          "y": "quantitative"
+        },
+        "optional_columns": {
+          "fill": "categorical",
+          "sort": "quantitative"
+        },
+        "column_descriptions": {
+          "x": "Category names or labels",
+          "y": "Numeric values for bar heights",
+          "fill": "Category for color grouping (creates grouped or stacked bars)",
+          "sort": "Numeric value to determine bar order"
+        }
+      },
+      "example_data": [
+        {"x": "Product A", "y": 1500, "fill": "Q1"},
+        {"x": "Product B", "y": 2300, "fill": "Q1"},
+        {"x": "Product C", "y": 1800, "fill": "Q1"},
+        {"x": "Product A", "y": 1700, "fill": "Q2"},
+        {"x": "Product B", "y": 2100, "fill": "Q2"},
+        {"x": "Product C", "y": 2000, "fill": "Q2"}
+      ],
+      "demo_code": "Plot.barY(data, {x: 'x', y: 'y', fill: 'fill', tip: true})"
+    },
+    {
+      "chart_type": "barX",
+      "chart_name": "Horizontal Bar Chart",
+      "description": "Compares values across categories using horizontal bars, ideal for long category names",
+      "use_cases": [
+        "Rankings with long names",
+        "Survey responses",
+        "Country comparisons",
+        "Department budgets",
+        "Any comparison with long labels"
+      ],
+      "keywords": ["horizontal", "bar", "ranking", "comparison", "long names", "sorted"],
+      "data_contract": {
+        "required_columns": {
+          "y": "categorical",
+          "x": "quantitative"
+        },
+        "optional_columns": {
+          "fill": "categorical",
+          "sort": "quantitative"
+        },
+        "column_descriptions": {
+          "y": "Category names or labels",
+          "x": "Numeric values for bar lengths",
+          "fill": "Category for color grouping",
+          "sort": "Numeric value to determine bar order"
+        }
+      },
+      "example_data": [
+        {"y": "Marketing Department", "x": 150000, "fill": "Budget"},
+        {"y": "Engineering Department", "x": 250000, "fill": "Budget"},
+        {"y": "Sales Department", "x": 180000, "fill": "Budget"},
+        {"y": "HR Department", "x": 90000, "fill": "Budget"}
+      ],
+      "demo_code": "Plot.barX(data, {y: 'y', x: 'x', fill: 'fill', sort: {y: 'x', reverse: true}, tip: true})"
+    },
+    {
+      "chart_type": "dot",
+      "chart_name": "Scatter Plot",
+      "description": "Shows relationships and correlations between two quantitative variables",
+      "use_cases": [
+        "Price vs. quantity correlation",
+        "Height vs. weight relationship",
+        "Sales vs. marketing spend",
+        "Performance metrics comparison",
+        "Any two-variable correlation"
+      ],
+      "keywords": ["scatter", "correlation", "relationship", "distribution", "dots", "points", "xy"],
+      "data_contract": {
+        "required_columns": {
+          "x": "quantitative",
+          "y": "quantitative"
+        },
+        "optional_columns": {
+          "fill": "categorical",
+          "r": "quantitative",
+          "stroke": "categorical"
+        },
+        "column_descriptions": {
+          "x": "Numeric values for x-axis position",
+          "y": "Numeric values for y-axis position",
+          "fill": "Category for color grouping",
+          "r": "Numeric value for dot size (radius)",
+          "stroke": "Category for outline color"
+        }
+      },
+      "example_data": [
+        {"x": 10, "y": 100, "fill": "Group A", "r": 5},
+        {"x": 20, "y": 180, "fill": "Group A", "r": 8},
+        {"x": 15, "y": 150, "fill": "Group B", "r": 6},
+        {"x": 25, "y": 220, "fill": "Group B", "r": 10},
+        {"x": 30, "y": 250, "fill": "Group A", "r": 7}
+      ],
+      "demo_code": "Plot.dot(data, {x: 'x', y: 'y', fill: 'fill', r: 'r', tip: true})"
+    },
+    {
+      "chart_type": "areaY",
+      "chart_name": "Area Chart",
+      "description": "Shows cumulative trends over time with filled areas under lines",
+      "use_cases": [
+        "Cumulative sales over time",
+        "Stacked revenue by category",
+        "Resource usage over time",
+        "Population growth",
+        "Any cumulative temporal data"
+      ],
+      "keywords": ["area", "cumulative", "stacked", "filled", "trend", "time", "temporal"],
+      "data_contract": {
+        "required_columns": {
+          "x": "temporal",
+          "y": "quantitative"
+        },
+        "optional_columns": {
+          "fill": "categorical",
+          "curve": "categorical"
+        },
+        "column_descriptions": {
+          "x": "Date or time values",
+          "y": "Numeric values for area height",
+          "fill": "Category for color grouping (creates stacked areas)",
+          "curve": "Curve style (e.g., 'catmull-rom', 'linear')"
+        }
+      },
+      "example_data": [
+        {"x": "2024-01-01", "y": 1000, "fill": "Product A"},
+        {"x": "2024-02-01", "y": 1200, "fill": "Product A"},
+        {"x": "2024-03-01", "y": 1400, "fill": "Product A"},
+        {"x": "2024-01-01", "y": 800, "fill": "Product B"},
+        {"x": "2024-02-01", "y": 900, "fill": "Product B"},
+        {"x": "2024-03-01", "y": 1100, "fill": "Product B"}
+      ],
+      "demo_code": "Plot.areaY(data, {x: 'x', y: 'y', fill: 'fill', curve: 'catmull-rom', tip: true})"
+    },
+    {
+      "chart_type": "cell",
+      "chart_name": "Heatmap",
+      "description": "Displays data density or values using color intensity in a grid",
+      "use_cases": [
+        "Correlation matrices",
+        "Time-based patterns (hour x day)",
+        "Geographic density",
+        "Feature importance",
+        "Any grid-based data"
+      ],
+      "keywords": ["heatmap", "grid", "matrix", "correlation", "density", "color", "intensity"],
+      "data_contract": {
+        "required_columns": {
+          "x": "categorical",
+          "y": "categorical",
+          "fill": "quantitative"
+        },
+        "optional_columns": {
+          "inset": "quantitative"
+        },
+        "column_descriptions": {
+          "x": "Category for x-axis (columns)",
+          "y": "Category for y-axis (rows)",
+          "fill": "Numeric value determining cell color intensity",
+          "inset": "Spacing between cells"
+        }
+      },
+      "example_data": [
+        {"x": "Monday", "y": "9 AM", "fill": 45},
+        {"x": "Monday", "y": "10 AM", "fill": 62},
+        {"x": "Tuesday", "y": "9 AM", "fill": 38},
+        {"x": "Tuesday", "y": "10 AM", "fill": 71},
+        {"x": "Wednesday", "y": "9 AM", "fill": 55},
+        {"x": "Wednesday", "y": "10 AM", "fill": 68}
+      ],
+      "demo_code": "Plot.cell(data, {x: 'x', y: 'y', fill: 'fill', inset: 0.5, tip: true})"
+    },
+    {
+      "chart_type": "boxY",
+      "chart_name": "Box Plot",
+      "description": "Shows distribution statistics (median, quartiles, outliers) for quantitative data",
+      "use_cases": [
+        "Distribution analysis",
+        "Outlier detection",
+        "Comparing distributions across groups",
+        "Statistical summaries",
+        "Quality control data"
+      ],
+      "keywords": ["box", "distribution", "quartile", "median", "outlier", "statistics", "whisker"],
+      "data_contract": {
+        "required_columns": {
+          "x": "categorical",
+          "y": "quantitative"
+        },
+        "optional_columns": {
+          "fill": "categorical"
+        },
+        "column_descriptions": {
+          "x": "Category for grouping (creates separate box plots)",
+          "y": "Numeric values for distribution",
+          "fill": "Category for color grouping"
+        }
+      },
+      "example_data": [
+        {"x": "Group A", "y": 10},
+        {"x": "Group A", "y": 15},
+        {"x": "Group A", "y": 20},
+        {"x": "Group A", "y": 25},
+        {"x": "Group A", "y": 30},
+        {"x": "Group B", "y": 12},
+        {"x": "Group B", "y": 18},
+        {"x": "Group B", "y": 22},
+        {"x": "Group B", "y": 28},
+        {"x": "Group B", "y": 35}
+      ],
+      "demo_code": "Plot.boxY(data, {x: 'x', y: 'y', fill: 'x'})"
+    },
+    {
+      "chart_type": "ruleY",
+      "chart_name": "Reference Line",
+      "description": "Adds horizontal reference lines for thresholds, targets, or baselines",
+      "use_cases": [
+        "Target lines",
+        "Threshold indicators",
+        "Average/median lines",
+        "Baseline comparisons",
+        "Goal markers"
+      ],
+      "keywords": ["reference", "line", "threshold", "target", "baseline", "horizontal", "goal"],
+      "data_contract": {
+        "required_columns": {
+          "y": "quantitative"
+        },
+        "optional_columns": {
+          "stroke": "categorical",
+          "strokeDasharray": "categorical"
+        },
+        "column_descriptions": {
+          "y": "Numeric value for line position",
+          "stroke": "Line color",
+          "strokeDasharray": "Line style (e.g., 'solid', 'dashed')"
+        }
+      },
+      "example_data": [
+        {"y": 100}
+      ],
+      "demo_code": "Plot.ruleY([100], {stroke: 'red', strokeDasharray: '4,4'})"
+    },
+    {
+      "chart_type": "text",
+      "chart_name": "Text Annotations",
+      "description": "Adds text labels or annotations to charts",
+      "use_cases": [
+        "Data point labels",
+        "Callouts",
+        "Annotations",
+        "Value labels",
+        "Custom text markers"
+      ],
+      "keywords": ["text", "label", "annotation", "callout", "marker", "note"],
+      "data_contract": {
+        "required_columns": {
+          "x": "any",
+          "y": "any",
+          "text": "string"
+        },
+        "optional_columns": {
+          "fontSize": "quantitative",
+          "fill": "categorical"
+        },
+        "column_descriptions": {
+          "x": "X-axis position (can be temporal, categorical, or quantitative)",
+          "y": "Y-axis position (can be temporal, categorical, or quantitative)",
+          "text": "Text content to display",
+          "fontSize": "Font size in pixels",
+          "fill": "Text color"
+        }
+      },
+      "example_data": [
+        {"x": "2024-01-01", "y": 1000, "text": "Launch"},
+        {"x": "2024-03-01", "y": 1500, "text": "Peak"},
+        {"x": "2024-06-01", "y": 1200, "text": "Stable"}
+      ],
+      "demo_code": "Plot.text(data, {x: 'x', y: 'y', text: 'text', fontSize: 12})"
+    },
+    {
+      "chart_type": "frame",
+      "chart_name": "Frame/Border",
+      "description": "Adds borders or frames around charts",
+      "use_cases": [
+        "Chart boundaries",
+        "Visual separation",
+        "Background styling",
+        "Border decoration"
+      ],
+      "keywords": ["frame", "border", "boundary", "outline", "box"],
+      "data_contract": {
+        "required_columns": {},
+        "optional_columns": {
+          "stroke": "categorical",
+          "fill": "categorical"
+        },
+        "column_descriptions": {
+          "stroke": "Border color",
+          "fill": "Background fill color"
+        }
+      },
+      "example_data": [],
+      "demo_code": "Plot.frame({stroke: 'black', strokeWidth: 1})"
+    }
+  ]
+}

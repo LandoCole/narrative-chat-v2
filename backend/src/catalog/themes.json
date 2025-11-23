@@ -1,0 +1,139 @@
+{
+  "themes": [
+    {
+      "theme_name": "light",
+      "description": "Clean, bright theme with high contrast for readability",
+      "colors": {
+        "primary": "#2563eb",
+        "secondary": "#7c3aed",
+        "background": "#ffffff",
+        "text": "#1f2937",
+        "grid": "#e5e7eb",
+        "accent": "#10b981"
+      },
+      "typography": {
+        "fontSize": 12,
+        "fontFamily": "system-ui, -apple-system, sans-serif",
+        "fontWeight": 400
+      },
+      "chart_specific": {
+        "strokeWidth": 2,
+        "opacity": 0.9,
+        "curve": "catmull-rom"
+      },
+      "color_scales": {
+        "categorical": ["#2563eb", "#7c3aed", "#10b981", "#f59e0b", "#ef4444", "#06b6d4", "#8b5cf6"],
+        "sequential": ["#eff6ff", "#dbeafe", "#bfdbfe", "#93c5fd", "#60a5fa", "#3b82f6", "#2563eb", "#1d4ed8"],
+        "diverging": ["#ef4444", "#f87171", "#fca5a5", "#fecaca", "#e5e7eb", "#bfdbfe", "#93c5fd", "#60a5fa", "#3b82f6"]
+      }
+    },
+    {
+      "theme_name": "dark",
+      "description": "Dark theme with high contrast colors, easy on the eyes",
+      "colors": {
+        "primary": "#8ab4f8",
+        "secondary": "#c58af9",
+        "background": "#1f1f1f",
+        "text": "#e8eaed",
+        "grid": "#3c4043",
+        "accent": "#81c995"
+      },
+      "typography": {
+        "fontSize": 12,
+        "fontFamily": "system-ui, -apple-system, sans-serif",
+        "fontWeight": 400
+      },
+      "chart_specific": {
+        "strokeWidth": 2,
+        "opacity": 0.9,
+        "curve": "catmull-rom"
+      },
+      "color_scales": {
+        "categorical": ["#8ab4f8", "#c58af9", "#81c995", "#fdd663", "#f28b82", "#78d9ec", "#bb86fc"],
+        "sequential": ["#1f1f1f", "#2d2d2d", "#3c4043", "#5f6368", "#8ab4f8", "#669df6", "#4285f4", "#1a73e8"],
+        "diverging": ["#f28b82", "#f6aea9", "#fad2cf", "#fce8e6", "#3c4043", "#aecbfa", "#8ab4f8", "#669df6", "#4285f4"]
+      }
+    },
+    {
+      "theme_name": "natural",
+      "description": "Earth tones and natural colors, warm and organic",
+      "colors": {
+        "primary": "#059669",
+        "secondary": "#d97706",
+        "background": "#fefce8",
+        "text": "#292524",
+        "grid": "#e7e5e4",
+        "accent": "#0891b2"
+      },
+      "typography": {
+        "fontSize": 12,
+        "fontFamily": "system-ui, -apple-system, sans-serif",
+        "fontWeight": 400
+      },
+      "chart_specific": {
+        "strokeWidth": 2,
+        "opacity": 0.85,
+        "curve": "catmull-rom"
+      },
+      "color_scales": {
+        "categorical": ["#059669", "#d97706", "#0891b2", "#dc2626", "#7c2d12", "#0d9488", "#a16207"],
+        "sequential": ["#fefce8", "#fef3c7", "#fde68a", "#fcd34d", "#fbbf24", "#f59e0b", "#d97706", "#b45309"],
+        "diverging": ["#dc2626", "#f87171", "#fca5a5", "#fecaca", "#e7e5e4", "#86efac", "#4ade80", "#22c55e", "#059669"]
+      }
+    },
+    {
+      "theme_name": "academic",
+      "description": "Professional theme suitable for academic papers and presentations",
+      "colors": {
+        "primary": "#1e40af",
+        "secondary": "#7e22ce",
+        "background": "#ffffff",
+        "text": "#0f172a",
+        "grid": "#cbd5e1",
+        "accent": "#0369a1"
+      },
+      "typography": {
+        "fontSize": 11,
+        "fontFamily": "Georgia, 'Times New Roman', serif",
+        "fontWeight": 400
+      },
+      "chart_specific": {
+        "strokeWidth": 1.5,
+        "opacity": 1,
+        "curve": "linear"
+      },
+      "color_scales": {
+        "categorical": ["#1e40af", "#7e22ce", "#0369a1", "#b45309", "#991b1b", "#065f46", "#6b21a8"],
+        "sequential": ["#f8fafc", "#e2e8f0", "#cbd5e1", "#94a3b8", "#64748b", "#475569", "#334155", "#1e293b"],
+        "diverging": ["#991b1b", "#dc2626", "#f87171", "#fca5a5", "#e2e8f0", "#93c5fd", "#60a5fa", "#3b82f6", "#1e40af"]
+      }
+    },
+    {
+      "theme_name": "greyscale",
+      "description": "Monochromatic greyscale theme for print and accessibility",
+      "colors": {
+        "primary": "#374151",
+        "secondary": "#6b7280",
+        "background": "#ffffff",
+        "text": "#111827",
+        "grid": "#d1d5db",
+        "accent": "#1f2937"
+      },
+      "typography": {
+        "fontSize": 12,
+        "fontFamily": "system-ui, -apple-system, sans-serif",
+        "fontWeight": 400
+      },
+      "chart_specific": {
+        "strokeWidth": 2,
+        "opacity": 0.9,
+        "curve": "catmull-rom"
+      },
+      "color_scales": {
+        "categorical": ["#111827", "#374151", "#6b7280", "#9ca3af", "#d1d5db", "#4b5563", "#1f2937"],
+        "sequential": ["#f9fafb", "#f3f4f6", "#e5e7eb", "#d1d5db", "#9ca3af", "#6b7280", "#4b5563", "#374151"],
+        "diverging": ["#111827", "#374151", "#6b7280", "#9ca3af", "#e5e7eb", "#9ca3af", "#6b7280", "#374151", "#111827"]
+      }
+    }
+  ]
+}
