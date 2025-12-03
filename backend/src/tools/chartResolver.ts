@@ -1,4 +1,4 @@
-import { generateObject } from 'ai';
+import { generateText } from 'ai';
 import { openai } from '@ai-sdk/openai';
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
@@ -48,25 +48,38 @@ Chart type hint: ${validatedInput.chart_type_hint || 'none'}
 X-axis intent: ${validatedInput.x_axis_intent || 'not specified'}
 Y-axis intent: ${validatedInput.y_axis_intent || 'not specified'}
 
-Select the best matching chart type and return its complete specification.
+Select the best matching chart type and return ONLY the chart_type identifier (e.g., "lineY", "barY", "dot", etc.).
 `;
 
   try {
-    const result = await generateObject({
+    // Use generateText to get just the chart type
+    const result = await generateText({
       model: openai('gpt-4o'),
-      schema: ChartTypeResolverOutputSchema,
       system: CHART_RESOLVER_SYSTEM_PROMPT,
       prompt: prompt,
-      temperature: 0.2, // Low temperature for consistent matching
+      temperature: 0.2,
     });
 
-    // Validate that the returned chart type exists in our catalog
-    const chartExists = chartCatalog.charts.some((c: any) => c.chart_type === result.object.chart_type);
-    if (!chartExists) {
-      throw new Error(`Invalid chart type returned: ${result.object.chart_type}`);
+    // Extract chart type from response
+    const chartType = result.text.trim().replace(/['"]/g, '');
+    
+    // Look up the full chart specification from catalog
+    const chart = chartCatalog.charts.find((c: any) => c.chart_type === chartType);
+    
+    if (!chart) {
+      // Fallback: try to find by partial match or default to lineY
+      console.warn(`Chart type "${chartType}" not found, defaulting to lineY`);
+      const fallbackChart = chartCatalog.charts.find((c: any) => c.chart_type === 'lineY');
+      return fallbackChart;
     }
 
-    return result.object;
+    return {
+      chart_type: chart.chart_type,
+      chart_name: chart.chart_name,
+      data_contract: chart.data_contract,
+      example_data: chart.example_data,
+      demo_code: chart.demo_code,
+    };
   } catch (error) {
     console.error('Chart type resolution failed:', error);
     throw new Error(`Failed to resolve chart type: ${error instanceof Error ? error.message : 'Unknown error'}`);

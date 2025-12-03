@@ -5,6 +5,9 @@ import { parseIntent } from './agents/intentParser.js';
 import { resolveChartType, listChartTypes } from './tools/chartResolver.js';
 import { resolveTheme, listThemes } from './tools/themeResolver.js';
 import { IntentParserInputSchema, ChartTypeResolverInputSchema } from './schemas/index.js';
+import { kernelManager } from './services/kernelManager.js';
+import threadRouter from './routes/thread.js';
+import uploadRouter from './routes/upload.js';
 
 // Load environment variables
 dotenv.config();
@@ -86,10 +89,38 @@ app.get('/themes', (req: Request, res: Response) => {
   });
 });
 
+// Phase 2 Routes
+app.use('/upload', uploadRouter);
+app.use('/thread', threadRouter);
+
+// Kernel status endpoint
+app.get('/kernel/status', (req: Request, res: Response) => {
+  res.json({
+    status: kernelManager.getStatus(),
+    ready: kernelManager.isReady(),
+  });
+});
+
 // Start server
-app.listen(PORT, () => {
+app.listen(PORT, async () => {
   console.log(`🚀 Narrative Backend Server running on port ${PORT}`);
   console.log(`📊 Available chart types: ${listChartTypes().length}`);
   console.log(`🎨 Available themes: ${listThemes().length}`);
   console.log(`\n✅ Phase 1 Foundation: Agent 1 & Chart/Theme Resolvers ready`);
+  console.log(`✅ Phase 2 Data Pipeline: File Upload & Execution ready`);
+  
+  // Wait for kernel to initialize
+  console.log(`\n⏳ Waiting for Jupyter kernel to initialize...`);
+  let attempts = 0;
+  while (!kernelManager.isReady() && attempts < 10) {
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    attempts++;
+  }
+  
+  if (kernelManager.isReady()) {
+    console.log(`✅ Jupyter kernel ready (${kernelManager.getStatus()})`);
+  } else {
+    console.warn(`⚠️  Jupyter kernel not ready yet. Status: ${kernelManager.getStatus()}`);
+    console.warn(`   Make sure Jupyter server is running on port ${process.env.JUPYTER_PORT || '8889'}`);
+  }
 });

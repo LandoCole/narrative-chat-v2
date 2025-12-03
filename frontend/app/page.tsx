@@ -106,15 +106,32 @@ export default function Home() {
           </>
         )}
 
+        {/* Phase 2 Test */}
+        {status === 'connected' && (
+          <div className="mt-8 p-6 bg-blue-50 border border-blue-200 rounded-lg">
+            <h2 className="text-xl font-semibold mb-4">🧪 Phase 2 Testing</h2>
+            <p className="mb-4 text-sm">
+              Test the complete data pipeline: Intent parsing → Chart type resolution → Data transformation → Jupyter execution
+            </p>
+            <a
+              href="/test"
+              className="inline-block px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+            >
+              Open Test Page →
+            </a>
+          </div>
+        )}
+
         {/* Next Steps */}
         <div className="mt-8 p-6 bg-gray-50 rounded-lg">
-          <h2 className="text-xl font-semibold mb-4">Next Steps</h2>
+          <h2 className="text-xl font-semibold mb-4">Implementation Status</h2>
           <ul className="space-y-2 text-sm">
-            <li>• Phase 2: Data Pipeline (Agent 2, Jupyter execution)</li>
-            <li>• Phase 3: Chart Generation (Agent 3)</li>
-            <li>• Phase 4: Editing (Agent 4)</li>
-            <li>• Phase 5: Thread Management</li>
-            <li>• Phase 6: Polish & Export</li>
+            <li>• ✅ Phase 1: Foundation (Complete)</li>
+            <li>• ✅ Phase 2: Data Pipeline (Complete - Ready for testing)</li>
+            <li>• ⏳ Phase 3: Chart Generation (Agent 3)</li>
+            <li>• ⏳ Phase 4: Editing (Agent 4)</li>
+            <li>• ⏳ Phase 5: Thread Management</li>
+            <li>• ⏳ Phase 6: Polish & Export</li>
           </ul>
         </div>
       </div>

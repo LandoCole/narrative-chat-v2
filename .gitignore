@@ -35,7 +35,7 @@ Thumbs.db
 coverage/
 .nyc_output/
 
-# Python (for future Jupyter integration)
+# Python (Jupyter integration)
 __pycache__/
 *.py[cod]
 *$py.class
@@ -43,6 +43,9 @@ __pycache__/
 venv/
 env/
 *.egg-info/
+
+# Uploaded files
+uploads/
 
 # Jupyter
 .ipynb_checkpoints/

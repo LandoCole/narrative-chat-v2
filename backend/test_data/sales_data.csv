@@ -1,0 +1,25 @@
+date,region,product,sales,quantity
+2024-01-01,West,Product A,1200.50,45
+2024-01-01,East,Product A,980.25,38
+2024-01-01,West,Product B,1450.75,52
+2024-01-01,East,Product B,1100.00,41
+2024-02-01,West,Product A,1350.00,48
+2024-02-01,East,Product A,1050.50,40
+2024-02-01,West,Product B,1600.25,58
+2024-02-01,East,Product B,1250.75,45
+2024-03-01,West,Product A,1500.00,53
+2024-03-01,East,Product A,1180.25,44
+2024-03-01,West,Product B,1750.50,62
+2024-03-01,East,Product B,1400.00,50
+2024-04-01,West,Product A,1650.75,58
+2024-04-01,East,Product A,1300.50,48
+2024-04-01,West,Product B,1900.00,67
+2024-04-01,East,Product B,1550.25,55
+2024-05-01,West,Product A,1800.00,63
+2024-05-01,East,Product A,1420.75,52
+2024-05-01,West,Product B,2050.50,72
+2024-05-01,East,Product B,1700.00,60
+2024-06-01,West,Product A,1950.25,68
+2024-06-01,East,Product A,1550.00,56
+2024-06-01,West,Product B,2200.75,77
+2024-06-01,East,Product B,1850.50,65

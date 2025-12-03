@@ -223,3 +223,81 @@ export const ErrorResponseSchema = z.object({
 });
 
 export type ErrorResponse = z.infer<typeof ErrorResponseSchema>;
+
+// ============================================================================
+// Phase 2: Data Pipeline Schemas
+// ============================================================================
+
+// File Upload
+export const UploadedFileSchema = z.object({
+  file_id: z.string(),
+  original_name: z.string(),
+  file_path: z.string(),
+  size: z.number(),
+  mime_type: z.string(),
+  uploaded_at: z.string(),
+});
+
+export type UploadedFile = z.infer<typeof UploadedFileSchema>;
+
+// File Inspection Result
+export const FileInspectionResultSchema = z.object({
+  file_id: z.string(),
+  file_path: z.string(),
+  row_count: z.number(),
+  column_names: z.array(z.string()),
+  column_types: z.record(z.string(), z.string()),
+  sample_rows: z.array(z.record(z.string(), z.any())),
+  has_header: z.boolean(),
+  delimiter: z.string(),
+});
+
+export type FileInspectionResult = z.infer<typeof FileInspectionResultSchema>;
+
+// Agent 2: Data Transformer Input
+export const DataTransformerInputSchema = z.object({
+  data_intent: z.string(),
+  data_contract: DataContractSchema,
+  available_files: z.record(z.string(), z.string()), // file_id -> file_path
+  file_metadata: z.record(z.string(), FileInspectionResultSchema), // file_id -> metadata
+  example_data: z.array(z.record(z.string(), z.any())),
+});
+
+export type DataTransformerInput = z.infer<typeof DataTransformerInputSchema>;
+
+// Agent 2: Data Transformer Output (Python code)
+export const DataTransformerOutputSchema = z.object({
+  python_code: z.string(),
+  estimated_rows: z.number().optional(),
+});
+
+export type DataTransformerOutput = z.infer<typeof DataTransformerOutputSchema>;
+
+// Jupyter Execution Result
+export const JupyterExecutionResultSchema = z.object({
+  success: z.boolean(),
+  output: z.string().optional(),
+  error: z.object({
+    ename: z.string(),
+    evalue: z.string(),
+    traceback: z.array(z.string()),
+  }).optional(),
+  execution_time: z.number(),
+});
+
+export type JupyterExecutionResult = z.infer<typeof JupyterExecutionResultSchema>;
+
+// Data Validation Result
+export const ValidationResultSchema = z.object({
+  valid: z.boolean(),
+  errors: z.array(z.string()),
+  warnings: z.array(z.string()),
+  data_summary: z.object({
+    row_count: z.number(),
+    column_count: z.number(),
+    x_range: z.tuple([z.any(), z.any()]).optional(),
+    y_range: z.tuple([z.any(), z.any()]).optional(),
+  }),
+});
+
+export type ValidationResult = z.infer<typeof ValidationResultSchema>;
