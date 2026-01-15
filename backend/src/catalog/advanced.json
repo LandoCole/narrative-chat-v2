@@ -1,0 +1,244 @@
+{
+  "category": "advanced",
+  "description": "Advanced marks for complex visualizations",
+  "charts": [
+    {
+      "chart_type": "arrow",
+      "chart_name": "Arrow / Vector",
+      "description": "Displays directional data with arrows from one point to another",
+      "use_cases": [
+        "Vector fields",
+        "Flow diagrams",
+        "Migration patterns",
+        "Change over time (before/after)",
+        "Directional relationships"
+      ],
+      "keywords": ["arrow", "vector", "direction", "flow", "movement", "change"],
+      "data_contract": {
+        "structure": "vector",
+        "required_columns": {
+          "x1": "quantitative",
+          "y1": "quantitative",
+          "x2": "quantitative",
+          "y2": "quantitative"
+        },
+        "optional_columns": {
+          "stroke": "categorical",
+          "strokeWidth": "quantitative"
+        },
+        "column_descriptions": {
+          "x1": "Starting x position",
+          "y1": "Starting y position",
+          "x2": "Ending x position",
+          "y2": "Ending y position",
+          "stroke": "Category for color grouping",
+          "strokeWidth": "Arrow thickness"
+        },
+        "notes": "Each row represents one arrow from (x1, y1) to (x2, y2)."
+      },
+      "example_data": [
+        {"x1": 0, "y1": 0, "x2": 10, "y2": 5, "stroke": "Group A"},
+        {"x1": 5, "y1": 3, "x2": 15, "y2": 8, "stroke": "Group A"},
+        {"x1": 2, "y1": 1, "x2": 8, "y2": 6, "stroke": "Group B"}
+      ],
+      "demo_code": "Plot.arrow(data, {x1: 'x1', y1: 'y1', x2: 'x2', y2: 'y2', stroke: 'stroke'})"
+    },
+    {
+      "chart_type": "link",
+      "chart_name": "Link / Connection",
+      "description": "Connects nodes in network or relationship diagrams",
+      "use_cases": [
+        "Network graphs",
+        "Relationship diagrams",
+        "Flow networks",
+        "Hierarchical connections",
+        "Sankey-style connections"
+      ],
+      "keywords": ["link", "connection", "network", "edge", "relationship", "graph"],
+      "data_contract": {
+        "structure": "network",
+        "required_columns": {
+          "x1": "quantitative",
+          "y1": "quantitative",
+          "x2": "quantitative",
+          "y2": "quantitative"
+        },
+        "optional_columns": {
+          "stroke": "categorical",
+          "strokeWidth": "quantitative",
+          "curve": "categorical"
+        },
+        "column_descriptions": {
+          "x1": "Source node x position",
+          "y1": "Source node y position",
+          "x2": "Target node x position",
+          "y2": "Target node y position",
+          "stroke": "Category for color grouping",
+          "strokeWidth": "Link thickness (can represent weight)",
+          "curve": "Curve style (e.g., 'basis', 'linear')"
+        },
+        "notes": "Similar to arrow but without arrowheads. Often used with dot mark for nodes."
+      },
+      "example_data": [
+        {"x1": 0, "y1": 0, "x2": 10, "y2": 5, "strokeWidth": 2},
+        {"x1": 0, "y1": 0, "x2": 5, "y2": 10, "strokeWidth": 3},
+        {"x1": 10, "y1": 5, "x2": 15, "y2": 8, "strokeWidth": 1}
+      ],
+      "demo_code": "Plot.link(data, {x1: 'x1', y1: 'y1', x2: 'x2', y2: 'y2', strokeWidth: 'strokeWidth', curve: 'basis'})"
+    },
+    {
+      "chart_type": "rect",
+      "chart_name": "Rectangle",
+      "description": "Draws rectangles for timelines, Gantt charts, or custom shapes",
+      "use_cases": [
+        "Gantt charts",
+        "Timeline events",
+        "Range visualizations",
+        "Custom shapes",
+        "Interval data"
+      ],
+      "keywords": ["rectangle", "gantt", "timeline", "range", "interval", "shape"],
+      "data_contract": {
+        "structure": "range",
+        "required_columns": {
+          "x1": "any",
+          "x2": "any",
+          "y1": "any",
+          "y2": "any"
+        },
+        "optional_columns": {
+          "fill": "categorical",
+          "stroke": "categorical"
+        },
+        "column_descriptions": {
+          "x1": "Left edge position (temporal, categorical, or quantitative)",
+          "x2": "Right edge position",
+          "y1": "Bottom edge position",
+          "y2": "Top edge position",
+          "fill": "Category for color grouping",
+          "stroke": "Border color"
+        },
+        "notes": "Each row represents one rectangle. Useful for showing ranges or intervals."
+      },
+      "example_data": [
+        {"x1": "2024-01-01", "x2": "2024-02-01", "y1": "Task A", "y2": "Task A", "fill": "In Progress"},
+        {"x1": "2024-02-01", "x2": "2024-03-01", "y1": "Task B", "y2": "Task B", "fill": "Completed"},
+        {"x1": "2024-01-15", "x2": "2024-02-15", "y1": "Task C", "y2": "Task C", "fill": "In Progress"}
+      ],
+      "demo_code": "Plot.rect(data, {x1: 'x1', x2: 'x2', y: 'y1', fill: 'fill', inset: 2})"
+    },
+    {
+      "chart_type": "contour",
+      "chart_name": "Contour Plot",
+      "description": "Shows density contours for two-dimensional data",
+      "use_cases": [
+        "Density visualization",
+        "Topographic maps",
+        "2D distribution analysis",
+        "Concentration patterns"
+      ],
+      "keywords": ["contour", "density", "2d", "distribution", "topographic", "isoline"],
+      "data_contract": {
+        "structure": "long",
+        "required_columns": {
+          "x": "quantitative",
+          "y": "quantitative"
+        },
+        "optional_columns": {
+          "fill": "categorical",
+          "stroke": "categorical",
+          "thresholds": "quantitative"
+        },
+        "column_descriptions": {
+          "x": "X-axis numeric values",
+          "y": "Y-axis numeric values",
+          "fill": "Category for color grouping",
+          "stroke": "Contour line color",
+          "thresholds": "Number of contour levels"
+        },
+        "notes": "Observable Plot computes density and draws contour lines automatically."
+      },
+      "example_data": [
+        {"x": 10, "y": 20},
+        {"x": 15, "y": 25},
+        {"x": 12, "y": 22},
+        {"x": 18, "y": 28},
+        {"x": 20, "y": 30}
+      ],
+      "demo_code": "Plot.contour(data, {x: 'x', y: 'y', fill: 'density', stroke: 'white'})"
+    },
+    {
+      "chart_type": "hexbin",
+      "chart_name": "Hexagonal Binning",
+      "description": "Aggregates 2D data into hexagonal bins for density visualization",
+      "use_cases": [
+        "Large scatter plot aggregation",
+        "2D density heatmaps",
+        "Spatial data aggregation",
+        "Point cloud visualization"
+      ],
+      "keywords": ["hexbin", "hexagonal", "density", "aggregation", "2d", "heatmap"],
+      "data_contract": {
+        "structure": "long",
+        "required_columns": {
+          "x": "quantitative",
+          "y": "quantitative"
+        },
+        "optional_columns": {
+          "fill": "quantitative",
+          "r": "quantitative"
+        },
+        "column_descriptions": {
+          "x": "X-axis numeric values",
+          "y": "Y-axis numeric values",
+          "fill": "Aggregated value for color intensity (e.g., count, sum)",
+          "r": "Hexagon size"
+        },
+        "notes": "Observable Plot automatically bins points into hexagons and computes aggregates."
+      },
+      "example_data": [
+        {"x": 10, "y": 20},
+        {"x": 11, "y": 21},
+        {"x": 15, "y": 25},
+        {"x": 16, "y": 26},
+        {"x": 20, "y": 30}
+      ],
+      "demo_code": "Plot.dot(data, Plot.hexbin({r: 'count'}, {x: 'x', y: 'y', fill: 'count'}))"
+    },
+    {
+      "chart_type": "image",
+      "chart_name": "Image Overlay",
+      "description": "Overlays images on charts at specific positions",
+      "use_cases": [
+        "Logo placement",
+        "Photo annotations",
+        "Icon markers",
+        "Custom graphics"
+      ],
+      "keywords": ["image", "photo", "logo", "icon", "overlay", "graphic"],
+      "data_contract": {
+        "structure": "long",
+        "required_columns": {
+          "x": "any",
+          "y": "any",
+          "src": "string"
+        },
+        "optional_columns": {
+          "width": "quantitative",
+          "height": "quantitative"
+        },
+        "column_descriptions": {
+          "x": "X-axis position",
+          "y": "Y-axis position",
+          "src": "Image URL or path",
+          "width": "Image width in pixels",
+          "height": "Image height in pixels"
+        }
+      },
+      "example_data": [
+        {"x": "2024-01-01", "y": 1000, "src": "/logo.png", "width": 50, "height": 50}
+      ],
+      "demo_code": "Plot.image(data, {x: 'x', y: 'y', src: 'src', width: 50, height: 50})"
+    }
+  ]
+}

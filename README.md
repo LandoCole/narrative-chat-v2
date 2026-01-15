@@ -1,23 +1,19 @@
-# Narrative Data Scientist MVP
+# Narrative AI
 
-AI-powered data visualization platform using a multi-agent LLM architecture with contract-first design.
+AI-powered data analysis and visualization platform with conversational interface.
 
-## 🎯 Project Status
+## 🎯 Overview
 
-### ✅ Phase 1: Foundation (COMPLETE)
-- Backend (Node.js + Express + Vercel AI SDK)
-- Agent 1: Intent Parser
-- Chart Type Resolver (10 chart types)
-- Theme Resolver (5 themes)
-- Data contracts (Zod schemas)
-- Frontend structure (Next.js + React 19)
-- Basic API integration
+Narrative AI uses a single Master Agent powered by Claude Sonnet 4 to analyze data, answer questions, and create visualizations through natural conversation.
 
-### 🔄 Next: Phase 2 - Data Pipeline
-- Agent 2: Data Transformation Planner
-- Jupyter Kernel execution
-- Error repair loop (5 attempts)
-- Data contract validation
+## ✨ Features
+
+- **💬 Conversational Interface** - Chat naturally with AI about your data
+- **📊 Data Analysis** - Upload CSV files and get instant insights
+- **🗂️ Project Management** - Organize work into projects and threads
+- **📁 Persistent Files** - Upload once, reference throughout conversation
+- **🎨 Modern UI** - Clean three-pane workspace layout
+- **🔄 Real-time Updates** - Instant responses with markdown formatting
 
 ## 🚀 Quick Start
 
@@ -25,7 +21,7 @@ AI-powered data visualization platform using a multi-agent LLM architecture with
 - Node.js 20+
 - pnpm (frontend)
 - npm (backend)
-- OpenAI API key
+- Anthropic API key
 
 ### Setup
 
@@ -41,7 +37,8 @@ npm install
 
 # Create .env file
 cp .env.example .env
-# Add your OpenAI API key to .env
+# Add your Anthropic API key to .env:
+# ANTHROPIC_API_KEY=your_key_here
 
 # Start backend
 npm run dev
@@ -54,9 +51,6 @@ Backend runs on `http://localhost:8000`
 cd frontend
 pnpm install
 
-# Create .env.local file
-echo "NEXT_PUBLIC_API_URL=http://localhost:8000" > .env.local
-
 # Start frontend
 pnpm dev
 ```
@@ -64,7 +58,7 @@ pnpm dev
 Frontend runs on `http://localhost:3000`
 
 4. **Open browser:**
-Navigate to `http://localhost:3000` to see the Phase 1 status page.
+Navigate to `http://localhost:3000` and click "Launch Workspace"
 
 ## 📁 Project Structure
 
@@ -72,112 +66,95 @@ Navigate to `http://localhost:3000` to see the Phase 1 status page.
 narrative_chat_v2/
 ├── backend/                    # Node.js + Express backend
 │   ├── src/
-│   │   ├── agents/            # LLM agents
-│   │   │   └── intentParser.ts
-│   │   ├── tools/             # Chart & Theme resolvers
-│   │   ├── catalog/           # Chart & theme definitions
-│   │   ├── schemas/           # Zod data contracts
+│   │   ├── agents/            # Master Agent
+│   │   │   └── masterAgent.ts
+│   │   ├── tools/             # Agent tools
+│   │   │   ├── Tool.ts
+│   │   │   └── analyzeDataTool.ts
+│   │   ├── database/          # SQLite database
+│   │   │   ├── db.ts
+│   │   │   └── schema.sql
 │   │   └── index.ts           # Express server
 │   └── package.json
 │
 ├── frontend/                   # Next.js frontend
 │   ├── app/                   # Next.js App Router
-│   ├── lib/                   # Types & API client
-│   ├── store/                 # Zustand state management
+│   │   ├── page.tsx           # Home page
+│   │   └── workspace/[id]/    # Workspace page
+│   ├── components/            # React components
+│   │   ├── WorkspaceLayout.tsx
+│   │   ├── ProjectsSidebar.tsx
+│   │   ├── ActiveThreadPane.tsx
+│   │   └── ChatPane.tsx
 │   └── package.json
 │
-└── documentation/             # Complete specifications
-    ├── specs/                 # Architecture, agents, API
-    ├── plan/                  # Implementation phases
-    └── other docs/            # User workflows
+└── data/                      # Data storage
+    ├── threads.db             # SQLite database
+    └── uploads/               # Uploaded files
 ```
 
 ## 🏗️ Architecture
 
-### Multi-Agent Pipeline
+### Single Master Agent
 ```
-User Input → Agent 1 (Intent Parser) → Chart Type Resolver → 
-Agent 2 (Data Transformer) → Jupyter Execution → Validation → 
-Theme Resolver → Agent 3 (Chart Builder) → Frontend Render
+User Message → Master Agent → Tools → Response
+                    ↓
+              analyze_data
+              (more tools coming)
 ```
 
 ### Tech Stack
-- **Frontend**: Next.js 16, React 19, Vercel AI SDK, Observable Plot, Zustand, TailwindCSS
-- **Backend**: Node.js, Express, Vercel AI SDK, OpenAI GPT-4o
-- **Data**: Zod schemas, contract-first validation
+- **Frontend**: Next.js 15, React 19, TailwindCSS, shadcn/ui, react-markdown
+- **Backend**: Node.js, Express, Anthropic SDK (Claude Sonnet 4)
+- **Database**: SQLite with better-sqlite3
+- **File Storage**: Local filesystem (data/uploads/)
 
-## 📊 Available Features (Phase 1)
+## 📊 Current Features
 
-### Chart Types (10)
-- lineY (Time Series)
-- barY (Vertical Bar)
-- barX (Horizontal Bar)
-- dot (Scatter Plot)
-- areaY (Area Chart)
-- cell (Heatmap)
-- boxY (Box Plot)
-- ruleY (Reference Line)
-- text (Annotations)
-- frame (Borders)
+### ✅ Implemented
+- **Master Agent** - Single AI agent with tool-calling capabilities
+- **Data Analysis Tool** - Analyze CSV files (structure, statistics, patterns)
+- **Project Management** - Create, view, delete projects
+- **Thread Management** - Create, view, delete threads within projects
+- **File Upload** - Upload CSV files (persistent across conversation)
+- **Chat Interface** - Markdown-formatted responses, user message bubbles
+- **Three-Pane Layout** - Projects sidebar, artifacts pane, chat pane
 
-### Themes (5)
-- light
-- dark
-- natural
-- academic
-- greyscale
+### 🔜 Coming Soon
+- Chart generation tool
+- More data analysis capabilities
+- Export functionality
+- Collaborative features
 
 ## 🧪 Testing
 
-### Backend Tests
+### Backend Health Check
 ```bash
-cd backend
-npm test
-```
-
-### Test Endpoints
-```bash
-# Health check
 curl http://localhost:8000/health
-
-# List charts
-curl http://localhost:8000/charts
-
-# List themes
-curl http://localhost:8000/themes
-
-# Parse intent (Agent 1)
-curl -X POST http://localhost:8000/test/parse-intent \
-  -H "Content-Type: application/json" \
-  -d '{"user_message": "Show sales over time", "badges": []}'
 ```
 
-## 📖 Documentation
+### Test File Upload
+1. Go to workspace
+2. Click paperclip icon
+3. Select a CSV file
+4. Type: "What's in this data?"
+5. Agent analyzes and responds
 
-See `/documentation` folder for complete specifications:
-- `specs/ARCHITECTURE.md` - System architecture
-- `specs/AGENT_SPECIFICATIONS.md` - All 4 agents
-- `specs/API_SPECIFICATION.md` - API endpoints
-- `specs/DATA_CONTRACTS.md` - Zod schemas
-- `plan/IMPLEMENTATION_PHASES.md` - 6-phase plan
+### Test Conversation
+```
+User: "analyze this data"
+Agent: [Detailed analysis with statistics]
 
-## 🎯 Implementation Phases
-
-- ✅ **Phase 1** (Weeks 1-2): Foundation
-- ⏳ **Phase 2** (Weeks 3-4): Data Pipeline
-- ⏳ **Phase 3** (Weeks 5-6): Chart Generation
-- ⏳ **Phase 4** (Weeks 7-8): Editing
-- ⏳ **Phase 5** (Weeks 9-10): Thread Management
-- ⏳ **Phase 6** (Weeks 11-12): Polish & Export
+User: "what's the average?"
+Agent: [Calculates and responds]
+```
 
 ## 🔑 Environment Variables
 
 ### Backend (.env)
 ```bash
-OPENAI_API_KEY=your_key_here
+ANTHROPIC_API_KEY=your_key_here
 PORT=8000
-NODE_ENV=development
-CORS_ORIGIN=http://localhost:3000
 ```
 
 ### Frontend (.env.local)
@@ -185,10 +162,73 @@ CORS_ORIGIN=http://localhost:3000
 NEXT_PUBLIC_API_URL=http://localhost:8000
 ```
 
-## 📝 License
+## 📡 API Endpoints
+
+### Projects
+- `GET /api/projects` - List all projects
+- `POST /api/projects` - Create project
+- `GET /api/projects/:id` - Get project with threads
+- `DELETE /api/projects/:id` - Delete project
+
+### Threads
+- `POST /api/projects/:id/threads` - Create thread in project
+- `DELETE /api/threads/:id` - Delete thread
+
+### Files
+- `POST /api/files/upload` - Upload file (requires thread_id)
+
+### Chat
+- `POST /api/chat` - Send message to master agent
+
+## 💡 Usage Examples
+
+### Upload and Analyze Data
+```
+1. Upload sales.csv
+2. "Analyze this data"
+3. Agent provides: rows, columns, types, statistics, patterns
+```
+
+### Follow-up Questions
+```
+User: "What's the total sales?"
+Agent: [Calculates from data]
+
+User: "Which region has highest sales?"
+Agent: [Analyzes and responds]
+```
+
+### Persistent Context
+```
+Session 1: Upload file, get analysis
+Session 2: Ask follow-up questions (file still available!)
+```
+
+## 🎨 UI Features
+
+- **Markdown Rendering** - Rich text formatting in agent responses
+- **White Message Bubbles** - Clean user messages with shadow
+- **Project Sidebar** - Collapsible project/thread hierarchy
+- **Delete Options** - Remove projects and threads
+- **Smart Navigation** - Opens most recent thread automatically
+
+## 📝 Recent Updates
+
+- ✅ Migrated from multi-agent to single Master Agent
+- ✅ Implemented persistent file storage
+- ✅ Added project/thread management
+- ✅ Upgraded chat UI with markdown
+- ✅ Cleaned up codebase (removed 15 old files)
+- ✅ Removed old documentation
+
+## 🤝 Contributing
+
+This project follows a clean, single-agent architecture. All new features should integrate through the Master Agent's tool system.
+
+## 📄 License
 
 MIT
 
-## 👥 Contributing
+---
 
-This is a spec-driven MVP. All changes should align with specifications in `/documentation`.
+**Built with Claude Sonnet 4 🚀**

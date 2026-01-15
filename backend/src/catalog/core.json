@@ -1,0 +1,246 @@
+{
+  "category": "core",
+  "description": "Core visualization marks for common chart types",
+  "charts": [
+    {
+      "chart_type": "lineY",
+      "chart_name": "Time Series Line Chart",
+      "description": "Displays trends over time with continuous lines connecting data points. Supports multi-series with stroke channel.",
+      "use_cases": [
+        "Sales trends over months/years",
+        "Stock prices over time",
+        "Website traffic over days",
+        "Temperature changes over time",
+        "Multi-series comparisons (e.g., sales by region)"
+      ],
+      "keywords": ["trend", "time", "temporal", "over time", "timeline", "series", "progression", "history", "multi-series"],
+      "data_contract": {
+        "structure": "long",
+        "required_columns": {
+          "x": "temporal",
+          "y": "quantitative"
+        },
+        "optional_columns": {
+          "stroke": "categorical",
+          "strokeWidth": "quantitative",
+          "strokeDasharray": "categorical"
+        },
+        "column_descriptions": {
+          "x": "Date or time values in ISO format (YYYY-MM-DD or YYYY-MM-DD HH:MM:SS)",
+          "y": "Numeric values to plot on y-axis",
+          "stroke": "Category for line color grouping - creates separate lines per category (e.g., region, product, department)",
+          "strokeWidth": "Numeric value for variable line thickness",
+          "strokeDasharray": "Category for line style variations"
+        },
+        "notes": "When stroke is provided, creates multiple lines (one per category). Without stroke, creates a single line."
+      },
+      "example_data": [
+        {"x": "2024-01-01", "y": 1000, "stroke": "West"},
+        {"x": "2024-02-01", "y": 1200, "stroke": "West"},
+        {"x": "2024-03-01", "y": 1150, "stroke": "West"},
+        {"x": "2024-01-01", "y": 800, "stroke": "East"},
+        {"x": "2024-02-01", "y": 900, "stroke": "East"},
+        {"x": "2024-03-01", "y": 950, "stroke": "East"}
+      ],
+      "demo_code": "Plot.lineY(data, {x: 'x', y: 'y', stroke: 'stroke', curve: 'catmull-rom', strokeWidth: 2, tip: true})"
+    },
+    {
+      "chart_type": "barY",
+      "chart_name": "Vertical Bar Chart",
+      "description": "Compares values across categories using vertical bars. Supports grouped/stacked bars with fill channel.",
+      "use_cases": [
+        "Sales by product category",
+        "Revenue by region",
+        "Count by status",
+        "Scores by team",
+        "Grouped comparisons (e.g., quarterly sales by product)"
+      ],
+      "keywords": ["compare", "category", "categorical", "bar", "column", "vertical", "comparison", "grouped", "stacked"],
+      "data_contract": {
+        "structure": "long",
+        "required_columns": {
+          "x": "categorical",
+          "y": "quantitative"
+        },
+        "optional_columns": {
+          "fill": "categorical",
+          "sort": "quantitative"
+        },
+        "column_descriptions": {
+          "x": "Category names or labels for x-axis",
+          "y": "Numeric values for bar heights",
+          "fill": "Category for color grouping - creates grouped or stacked bars (e.g., quarters, regions)",
+          "sort": "Numeric value to determine bar order"
+        },
+        "notes": "When fill is provided, creates grouped or stacked bars. Use Plot.stackY transform for stacking."
+      },
+      "example_data": [
+        {"x": "Product A", "y": 1500, "fill": "Q1"},
+        {"x": "Product B", "y": 2300, "fill": "Q1"},
+        {"x": "Product C", "y": 1800, "fill": "Q1"},
+        {"x": "Product A", "y": 1700, "fill": "Q2"},
+        {"x": "Product B", "y": 2100, "fill": "Q2"},
+        {"x": "Product C", "y": 2000, "fill": "Q2"}
+      ],
+      "demo_code": "Plot.barY(data, {x: 'x', y: 'y', fill: 'fill', tip: true})"
+    },
+    {
+      "chart_type": "barX",
+      "chart_name": "Horizontal Bar Chart",
+      "description": "Compares values across categories using horizontal bars, ideal for long category names",
+      "use_cases": [
+        "Rankings with long names",
+        "Survey responses",
+        "Country comparisons",
+        "Department budgets",
+        "Any comparison with long labels"
+      ],
+      "keywords": ["horizontal", "bar", "ranking", "comparison", "long names", "sorted"],
+      "data_contract": {
+        "structure": "long",
+        "required_columns": {
+          "y": "categorical",
+          "x": "quantitative"
+        },
+        "optional_columns": {
+          "fill": "categorical",
+          "sort": "quantitative"
+        },
+        "column_descriptions": {
+          "y": "Category names or labels for y-axis",
+          "x": "Numeric values for bar lengths",
+          "fill": "Category for color grouping",
+          "sort": "Numeric value to determine bar order"
+        }
+      },
+      "example_data": [
+        {"y": "Marketing Department", "x": 150000, "fill": "Budget"},
+        {"y": "Engineering Department", "x": 250000, "fill": "Budget"},
+        {"y": "Sales Department", "x": 180000, "fill": "Budget"},
+        {"y": "HR Department", "x": 90000, "fill": "Budget"}
+      ],
+      "demo_code": "Plot.barX(data, {y: 'y', x: 'x', fill: 'fill', sort: {y: 'x', reverse: true}, tip: true})"
+    },
+    {
+      "chart_type": "dot",
+      "chart_name": "Scatter Plot",
+      "description": "Shows relationships and correlations between two quantitative variables. Supports size and color encoding.",
+      "use_cases": [
+        "Price vs. quantity correlation",
+        "Height vs. weight relationship",
+        "Sales vs. marketing spend",
+        "Performance metrics comparison",
+        "Bubble charts (with size encoding)"
+      ],
+      "keywords": ["scatter", "correlation", "relationship", "distribution", "dots", "points", "xy", "bubble"],
+      "data_contract": {
+        "structure": "long",
+        "required_columns": {
+          "x": "quantitative",
+          "y": "quantitative"
+        },
+        "optional_columns": {
+          "fill": "categorical",
+          "r": "quantitative",
+          "stroke": "categorical"
+        },
+        "column_descriptions": {
+          "x": "Numeric values for x-axis position",
+          "y": "Numeric values for y-axis position",
+          "fill": "Category for color grouping - creates colored groups",
+          "r": "Numeric value for dot size (radius) - creates bubble chart effect",
+          "stroke": "Category for outline color"
+        },
+        "notes": "When r is provided, creates a bubble chart with variable-sized dots."
+      },
+      "example_data": [
+        {"x": 10, "y": 100, "fill": "Group A", "r": 5},
+        {"x": 20, "y": 180, "fill": "Group A", "r": 8},
+        {"x": 15, "y": 150, "fill": "Group B", "r": 6},
+        {"x": 25, "y": 220, "fill": "Group B", "r": 10},
+        {"x": 30, "y": 250, "fill": "Group A", "r": 7}
+      ],
+      "demo_code": "Plot.dot(data, {x: 'x', y: 'y', fill: 'fill', r: 'r', tip: true})"
+    },
+    {
+      "chart_type": "areaY",
+      "chart_name": "Area Chart",
+      "description": "Shows cumulative trends over time with filled areas under lines. Supports stacking with fill channel.",
+      "use_cases": [
+        "Cumulative sales over time",
+        "Stacked revenue by category",
+        "Resource usage over time",
+        "Population growth",
+        "Multi-series area comparisons"
+      ],
+      "keywords": ["area", "cumulative", "stacked", "filled", "trend", "time", "temporal"],
+      "data_contract": {
+        "structure": "long",
+        "required_columns": {
+          "x": "temporal",
+          "y": "quantitative"
+        },
+        "optional_columns": {
+          "fill": "categorical",
+          "curve": "categorical"
+        },
+        "column_descriptions": {
+          "x": "Date or time values",
+          "y": "Numeric values for area height",
+          "fill": "Category for color grouping - creates stacked or overlapping areas",
+          "curve": "Curve style (e.g., 'catmull-rom', 'linear')"
+        },
+        "notes": "Use Plot.stackY transform to stack areas. Without stacking, areas will overlap."
+      },
+      "example_data": [
+        {"x": "2024-01-01", "y": 1000, "fill": "Product A"},
+        {"x": "2024-02-01", "y": 1200, "fill": "Product A"},
+        {"x": "2024-03-01", "y": 1400, "fill": "Product A"},
+        {"x": "2024-01-01", "y": 800, "fill": "Product B"},
+        {"x": "2024-02-01", "y": 900, "fill": "Product B"},
+        {"x": "2024-03-01", "y": 1100, "fill": "Product B"}
+      ],
+      "demo_code": "Plot.areaY(data, {x: 'x', y: 'y', fill: 'fill', curve: 'catmull-rom', tip: true})"
+    },
+    {
+      "chart_type": "cell",
+      "chart_name": "Heatmap",
+      "description": "Displays data density or values using color intensity in a grid",
+      "use_cases": [
+        "Correlation matrices",
+        "Time-based patterns (hour x day)",
+        "Geographic density",
+        "Feature importance",
+        "Any grid-based data"
+      ],
+      "keywords": ["heatmap", "grid", "matrix", "correlation", "density", "color", "intensity"],
+      "data_contract": {
+        "structure": "matrix",
+        "required_columns": {
+          "x": "categorical",
+          "y": "categorical",
+          "fill": "quantitative"
+        },
+        "optional_columns": {
+          "inset": "quantitative"
+        },
+        "column_descriptions": {
+          "x": "Category for x-axis (columns)",
+          "y": "Category for y-axis (rows)",
+          "fill": "Numeric value determining cell color intensity",
+          "inset": "Spacing between cells (default 0.5)"
+        },
+        "notes": "Each row represents one cell in the grid. Use diverging color schemes for data with positive/negative values."
+      },
+      "example_data": [
+        {"x": "Monday", "y": "9 AM", "fill": 45},
+        {"x": "Monday", "y": "10 AM", "fill": 62},
+        {"x": "Tuesday", "y": "9 AM", "fill": 38},
+        {"x": "Tuesday", "y": "10 AM", "fill": 71},
+        {"x": "Wednesday", "y": "9 AM", "fill": 55},
+        {"x": "Wednesday", "y": "10 AM", "fill": 68}
+      ],
+      "demo_code": "Plot.cell(data, {x: 'x', y: 'y', fill: 'fill', inset: 0.5, tip: true})"
+    }
+  ]
+}

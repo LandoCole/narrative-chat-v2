@@ -1,0 +1,176 @@
+{
+  "category": "specialized",
+  "description": "Specialized marks for annotations, references, and decorative elements",
+  "charts": [
+    {
+      "chart_type": "ruleY",
+      "chart_name": "Horizontal Reference Line",
+      "description": "Adds horizontal reference lines for thresholds, targets, or baselines",
+      "use_cases": [
+        "Target lines",
+        "Threshold indicators",
+        "Average/median lines",
+        "Baseline comparisons",
+        "Goal markers"
+      ],
+      "keywords": ["reference", "line", "threshold", "target", "baseline", "horizontal", "goal"],
+      "data_contract": {
+        "structure": "simple",
+        "required_columns": {
+          "y": "quantitative"
+        },
+        "optional_columns": {
+          "stroke": "categorical",
+          "strokeDasharray": "categorical"
+        },
+        "column_descriptions": {
+          "y": "Numeric value for line position",
+          "stroke": "Line color",
+          "strokeDasharray": "Line style (e.g., 'solid', 'dashed')"
+        },
+        "notes": "Typically used with a single value or small array of values. Often combined with other marks."
+      },
+      "example_data": [
+        {"y": 100}
+      ],
+      "demo_code": "Plot.ruleY([100], {stroke: 'red', strokeDasharray: '4,4'})"
+    },
+    {
+      "chart_type": "ruleX",
+      "chart_name": "Vertical Reference Line",
+      "description": "Adds vertical reference lines for time markers or categorical boundaries",
+      "use_cases": [
+        "Event markers",
+        "Time boundaries",
+        "Category separators",
+        "Milestone indicators"
+      ],
+      "keywords": ["reference", "line", "vertical", "marker", "event", "boundary"],
+      "data_contract": {
+        "structure": "simple",
+        "required_columns": {
+          "x": "any"
+        },
+        "optional_columns": {
+          "stroke": "categorical",
+          "strokeDasharray": "categorical"
+        },
+        "column_descriptions": {
+          "x": "Value for line position (temporal, categorical, or quantitative)",
+          "stroke": "Line color",
+          "strokeDasharray": "Line style"
+        }
+      },
+      "example_data": [
+        {"x": "2024-06-01"}
+      ],
+      "demo_code": "Plot.ruleX(['2024-06-01'], {stroke: 'red', strokeDasharray: '4,4'})"
+    },
+    {
+      "chart_type": "text",
+      "chart_name": "Text Annotations",
+      "description": "Adds text labels or annotations to charts",
+      "use_cases": [
+        "Data point labels",
+        "Callouts",
+        "Annotations",
+        "Value labels",
+        "Custom text markers"
+      ],
+      "keywords": ["text", "label", "annotation", "callout", "marker", "note"],
+      "data_contract": {
+        "structure": "long",
+        "required_columns": {
+          "x": "any",
+          "y": "any",
+          "text": "string"
+        },
+        "optional_columns": {
+          "fontSize": "quantitative",
+          "fill": "categorical",
+          "dx": "quantitative",
+          "dy": "quantitative"
+        },
+        "column_descriptions": {
+          "x": "X-axis position (can be temporal, categorical, or quantitative)",
+          "y": "Y-axis position (can be temporal, categorical, or quantitative)",
+          "text": "Text content to display",
+          "fontSize": "Font size in pixels",
+          "fill": "Text color",
+          "dx": "Horizontal offset in pixels",
+          "dy": "Vertical offset in pixels"
+        },
+        "notes": "Use dx/dy to offset text from exact position. Useful for avoiding overlap with data points."
+      },
+      "example_data": [
+        {"x": "2024-01-01", "y": 1000, "text": "Launch"},
+        {"x": "2024-03-01", "y": 1500, "text": "Peak"},
+        {"x": "2024-06-01", "y": 1200, "text": "Stable"}
+      ],
+      "demo_code": "Plot.text(data, {x: 'x', y: 'y', text: 'text', fontSize: 12, dy: -10})"
+    },
+    {
+      "chart_type": "frame",
+      "chart_name": "Frame/Border",
+      "description": "Adds borders or frames around charts",
+      "use_cases": [
+        "Chart boundaries",
+        "Visual separation",
+        "Background styling",
+        "Border decoration"
+      ],
+      "keywords": ["frame", "border", "boundary", "outline", "box"],
+      "data_contract": {
+        "structure": "none",
+        "required_columns": {},
+        "optional_columns": {
+          "stroke": "categorical",
+          "fill": "categorical"
+        },
+        "column_descriptions": {
+          "stroke": "Border color",
+          "fill": "Background fill color"
+        },
+        "notes": "Does not require data. Used as a decorative element."
+      },
+      "example_data": [],
+      "demo_code": "Plot.frame({stroke: 'black', strokeWidth: 1})"
+    },
+    {
+      "chart_type": "tick",
+      "chart_name": "Tick Marks / Rug Plot",
+      "description": "Shows individual data points as small tick marks along an axis",
+      "use_cases": [
+        "Distribution visualization",
+        "Showing individual observations",
+        "Rug plots",
+        "Data density indication"
+      ],
+      "keywords": ["tick", "rug", "marks", "distribution", "individual"],
+      "data_contract": {
+        "structure": "long",
+        "required_columns": {
+          "x": "quantitative"
+        },
+        "optional_columns": {
+          "stroke": "categorical",
+          "strokeWidth": "quantitative"
+        },
+        "column_descriptions": {
+          "x": "Numeric values for tick positions",
+          "stroke": "Category for color grouping",
+          "strokeWidth": "Tick thickness"
+        },
+        "notes": "Often used in combination with other marks to show raw data distribution."
+      },
+      "example_data": [
+        {"x": 10},
+        {"x": 15},
+        {"x": 20},
+        {"x": 25},
+        {"x": 30}
+      ],
+      "demo_code": "Plot.tickX(data, {x: 'x', stroke: 'steelblue'})"
+    }
+  ]
+}

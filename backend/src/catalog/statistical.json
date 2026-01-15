@@ -1,0 +1,123 @@
+{
+  "category": "statistical",
+  "description": "Statistical visualization marks for distributions and aggregations",
+  "charts": [
+    {
+      "chart_type": "boxY",
+      "chart_name": "Box Plot",
+      "description": "Shows distribution statistics (median, quartiles, outliers) for quantitative data",
+      "use_cases": [
+        "Distribution analysis",
+        "Outlier detection",
+        "Comparing distributions across groups",
+        "Statistical summaries",
+        "Quality control data"
+      ],
+      "keywords": ["box", "distribution", "quartile", "median", "outlier", "statistics", "whisker"],
+      "data_contract": {
+        "structure": "long",
+        "required_columns": {
+          "x": "categorical",
+          "y": "quantitative"
+        },
+        "optional_columns": {
+          "fill": "categorical"
+        },
+        "column_descriptions": {
+          "x": "Category for grouping (creates separate box plots)",
+          "y": "Numeric values for distribution - Observable Plot will compute quartiles automatically",
+          "fill": "Category for color grouping"
+        },
+        "notes": "Observable Plot automatically computes min, Q1, median, Q3, max from the y values. Provide raw data points, not pre-computed statistics."
+      },
+      "example_data": [
+        {"x": "Group A", "y": 10},
+        {"x": "Group A", "y": 15},
+        {"x": "Group A", "y": 20},
+        {"x": "Group A", "y": 25},
+        {"x": "Group A", "y": 30},
+        {"x": "Group B", "y": 12},
+        {"x": "Group B", "y": 18},
+        {"x": "Group B", "y": 22},
+        {"x": "Group B", "y": 28},
+        {"x": "Group B", "y": 35}
+      ],
+      "demo_code": "Plot.boxY(data, {x: 'x', y: 'y', fill: 'x'})"
+    },
+    {
+      "chart_type": "density",
+      "chart_name": "Density Plot",
+      "description": "Shows probability density estimation for continuous data",
+      "use_cases": [
+        "Distribution visualization",
+        "Comparing multiple distributions",
+        "Identifying modes and skewness",
+        "Smoothed histograms"
+      ],
+      "keywords": ["density", "distribution", "kde", "kernel", "probability", "smooth"],
+      "data_contract": {
+        "structure": "long",
+        "required_columns": {
+          "x": "quantitative"
+        },
+        "optional_columns": {
+          "fill": "categorical",
+          "stroke": "categorical"
+        },
+        "column_descriptions": {
+          "x": "Numeric values for density estimation",
+          "fill": "Category for color grouping - creates overlapping density curves",
+          "stroke": "Category for line color grouping"
+        },
+        "notes": "Observable Plot uses kernel density estimation to create smooth curves from discrete data points."
+      },
+      "example_data": [
+        {"x": 10, "fill": "Group A"},
+        {"x": 15, "fill": "Group A"},
+        {"x": 20, "fill": "Group A"},
+        {"x": 12, "fill": "Group B"},
+        {"x": 18, "fill": "Group B"},
+        {"x": 25, "fill": "Group B"}
+      ],
+      "demo_code": "Plot.density(data, {x: 'x', fill: 'fill', fillOpacity: 0.3})"
+    },
+    {
+      "chart_type": "rectY",
+      "chart_name": "Histogram",
+      "description": "Shows frequency distribution of quantitative data using bins",
+      "use_cases": [
+        "Frequency distributions",
+        "Data distribution analysis",
+        "Identifying patterns in continuous data",
+        "Binned aggregations"
+      ],
+      "keywords": ["histogram", "frequency", "distribution", "bins", "count"],
+      "data_contract": {
+        "structure": "long",
+        "required_columns": {
+          "x": "quantitative"
+        },
+        "optional_columns": {
+          "fill": "categorical",
+          "thresholds": "quantitative"
+        },
+        "column_descriptions": {
+          "x": "Numeric values to bin and count",
+          "fill": "Category for color grouping - creates stacked or grouped histograms",
+          "thresholds": "Number of bins or array of bin edges"
+        },
+        "notes": "Use Plot.binX transform to create histogram bins. Observable Plot automatically computes bin counts."
+      },
+      "example_data": [
+        {"x": 10},
+        {"x": 15},
+        {"x": 20},
+        {"x": 22},
+        {"x": 25},
+        {"x": 30},
+        {"x": 35}
+      ],
+      "demo_code": "Plot.rectY(data, Plot.binX({y: 'count'}, {x: 'x', fill: 'steelblue'}))"
+    }
+  ]
+}
